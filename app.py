@@ -16,6 +16,7 @@ def form():
         email=request.form.get("email")
 
         try:
+            #insert data into mongodb
             collection.insert_one({"name": name, "email":email})
             return redirect(url_for("success"))
         except Exception as e:
